@@ -64,7 +64,7 @@ final class Upload_Service {
 
 		$this->repository->mark( $pdf_id, $thumbnail_id, $date );
 		$this->assign_folder( array_filter( array( $pdf_id, $thumbnail_id ) ) );
-		$this->update_dflip( $pdf_id, $thumbnail_id );
+		$this->settings->update_dflip( $pdf_id, $thumbnail_id );
 
 		return new Upload_Result( $pdf_id, $thumbnail_id );
 	}
@@ -143,23 +143,5 @@ final class Upload_Service {
 		foreach ( $attachment_ids as $attachment_id ) {
 			wp_set_object_terms( $attachment_id, array( $folder_id ), Newspaper_Repository::FOLDER_TAXONOMY );
 		}
-	}
-
-	/**
-	 * Point the configured dFlip book at the newest upload.
-	 */
-	private function update_dflip( int $pdf_id, int $thumbnail_id ): void {
-		$dflip_id = $this->settings->get()['dflip_id'];
-		if ( $dflip_id < 1 || 'dflip' !== get_post_type( $dflip_id ) ) {
-			return;
-		}
-
-		$data = get_post_meta( $dflip_id, '_dflip_data', true );
-		$data = is_array( $data ) ? $data : array();
-
-		$data['pdf_source'] = (string) wp_get_attachment_url( $pdf_id );
-		$data['pdf_thumb']  = $thumbnail_id > 0 ? (string) wp_get_attachment_url( $thumbnail_id ) : '';
-
-		update_post_meta( $dflip_id, '_dflip_data', $data );
 	}
 }

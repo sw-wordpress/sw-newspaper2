@@ -141,7 +141,9 @@ Intern wird die dFlip-Ausgabe [`[dflip id="123" type="thumb"][/dflip]`](../src/S
 
 **Wichtiger Unterschied:** Das ausgewählte dFlip-Buch wird bei **jedem neuen Upload** auf die hochgeladene PDF umgestellt, unabhängig von deren Ausgabedatum. Download-Button und normale Cover-Ausgabe wählen dagegen nach Ausgabedatum. Beim nachträglichen Hochladen einer älteren Ausgabe können dFlip und Download deshalb unterschiedliche PDFs zeigen.
 
-Das bloße Speichern einer neuen Buchauswahl synchronisiert keine bereits vorhandene Ausgabe. Auch das Löschen einer Zeitung setzt das dFlip-Buch nicht automatisch auf die nächste Ausgabe zurück. In solchen Fällen die Buchquelle in dFlip prüfen und gegebenenfalls dort korrigieren. Siehe [Aktualisierung beim Upload](../src/Upload_Service.php#L151) und [Speichern der Einstellungen](../src/Settings.php#L32).
+Nach erfolgreichem Löschen im Plugin-Archiv wird das konfigurierte dFlip-Buch auf die verbleibende Ausgabe mit dem neuesten Ausgabedatum gesetzt, einschließlich ihres Titelbilds. Ohne Titelbild wird der Bildverweis geleert; ohne verbleibende Ausgabe werden PDF- und Bildverweis geleert. Andere Bucheinstellungen bleiben erhalten. Scheitert die PDF-Löschung, bleiben Titelbild und Buchverweise unverändert.
+
+Das bloße Speichern einer neuen Buchauswahl synchronisiert weiterhin keine bereits vorhandene Ausgabe. In diesem Fall die Buchquelle in dFlip prüfen und gegebenenfalls dort korrigieren. Siehe [Aktualisierung der Buchverweise](../src/Settings.php) und [Löschvorgang](../src/Admin/Admin_Page.php).
 
 ### WP Media Folder
 
@@ -171,7 +173,7 @@ Das Plugin lädt seine [Frontend-Styles](../assets/frontend.css) bei einer nicht
 | Es erscheint gar nichts. | Mindestens eine Ausgabe über den Plugin-Upload veröffentlichen. Ein PDF nur in der Mediathek reicht nicht. |
 | Statt eines Covers erscheint „PDF“. | Die Titelbilderzeugung war nicht erfolgreich. Imagick, PDF-Unterstützung, Serverrichtlinien und Schreibrechte prüfen. Die PDF bleibt trotzdem erreichbar. |
 | Die falsche Ausgabe ist aktuell. | Das Ausgabedatum prüfen; nicht der letzte Upload, sondern das höchste Ausgabedatum entscheidet. Sonderfall dFlip beachten. |
-| dFlip zeigt eine ältere oder andere Ausgabe. | Buchauswahl und Quelle in dFlip kontrollieren. Die Quelle wird nur beim Plugin-Upload geändert; auch ein Archiv-Nachupload überschreibt sie. |
+| dFlip zeigt eine ältere oder andere Ausgabe. | Buchauswahl und Quelle in dFlip kontrollieren. Ein Archiv-Nachupload überschreibt die Quelle; nach erfolgreichem Löschen im Plugin-Archiv wird die neueste verbleibende Ausgabe nach Ausgabedatum verwendet. |
 | Ein Klick lädt nicht direkt herunter. | Der Download-Button ist ein normaler PDF-Link ohne erzwungenen Download. Das Anzeigeverhalten hängt von Browser und Server ab. |
 | Der Upload schlägt fehl. | Nur PDF verwenden, Titel und Datum prüfen sowie WordPress-/PHP-Uploadlimits und Verzeichnisrechte kontrollieren. |
 | Das Archiv hat auf dem Smartphone weniger Spalten. | Das ist die beabsichtigte responsive Darstellung. |

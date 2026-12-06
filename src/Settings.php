@@ -48,6 +48,25 @@ final class Settings {
 	}
 
 	/**
+	 * Update the configured dFlip book, preserving unrelated book settings.
+	 * A zero PDF ID clears the book when the archive becomes empty.
+	 */
+	public function update_dflip( int $pdf_id, int $thumbnail_id ): void {
+		$dflip_id = $this->get()['dflip_id'];
+		if ( $dflip_id < 1 || 'dflip' !== get_post_type( $dflip_id ) ) {
+			return;
+		}
+
+		$data = get_post_meta( $dflip_id, '_dflip_data', true );
+		$data = is_array( $data ) ? $data : array();
+
+		$data['pdf_source'] = $pdf_id > 0 ? (string) wp_get_attachment_url( $pdf_id ) : '';
+		$data['pdf_thumb']  = $thumbnail_id > 0 ? (string) wp_get_attachment_url( $thumbnail_id ) : '';
+
+		update_post_meta( $dflip_id, '_dflip_data', $data );
+	}
+
+	/**
 	 * Available dFlip book configurations (empty when dFlip is not installed).
 	 *
 	 * @return array<int, \WP_Post>

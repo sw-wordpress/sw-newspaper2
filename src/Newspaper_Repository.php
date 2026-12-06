@@ -128,9 +128,13 @@ final class Newspaper_Repository {
 	 */
 	public function delete( int $pdf_id ): bool {
 		$thumbnail_id = (int) get_post_meta( $pdf_id, self::META_THUMB_ID, true );
+		// Keep the cover intact if WordPress or a filter refuses the PDF deletion.
+		if ( ! wp_delete_attachment( $pdf_id, true ) ) {
+			return false;
+		}
 		if ( $thumbnail_id > 0 ) {
 			wp_delete_attachment( $thumbnail_id, true );
 		}
-		return false !== wp_delete_attachment( $pdf_id, true );
+		return true;
 	}
 }

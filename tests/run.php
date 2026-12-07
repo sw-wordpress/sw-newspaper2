@@ -26,7 +26,9 @@ $scenarios = array(
 	array( 'tests/policy.php' ),
 	array( 'tests/bootstrap.php' ),
 	array( 'tests/legacy-import.php' ),
+	array( 'tests/deletion.php' ),
 	array( 'tests/archive-performance.php' ),
+	array( 'tests/deletion-wordpress.php' ),
 	array( 'tests/admin-workflows.php' ),
 	// Same disposable DB: single-site and multisite always run sequentially.
 	array( 'tests/wp/vendor/bin/phpunit', '-c', 'tests/wp/phpunit.xml.dist' ),

@@ -122,7 +122,13 @@ final class Admin_Page {
 			wp_die( esc_html__( 'You do not have permission to delete this newspaper.', 'sw-newspaper2' ), 403 );
 		}
 
-		$this->redirect( 'archive', $this->repository->delete( $id ) ? 'deleted' : 'delete_failed' );
+		if ( ! $this->repository->delete( $id ) ) {
+			$this->redirect( 'archive', 'delete_failed' );
+		}
+
+		$latest = $this->repository->latest();
+		$this->settings->update_dflip( $latest?->ID ?? 0, null !== $latest ? $this->repository->thumbnail_id( $latest ) : 0 );
+		$this->redirect( 'archive', 'deleted' );
 	}
 
 	public function handle_settings(): void {

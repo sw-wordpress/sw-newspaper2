@@ -9,6 +9,7 @@ Standalone regressions (no database):
 php tests/coverage-gate.php
 php tests/bootstrap.php
 php tests/legacy-import.php
+php tests/deletion.php    # Current/older/final issue, failed deletion and dFlip fallback.
 composer cs
 npm ci && npm test        # Node >= 20, assets/admin.js
 ```
@@ -43,6 +44,9 @@ of Ghostscript and the host's ImageMagick PDF policy; a real PDF goes through th
 admin handler as well.
 
 CI runs all scenarios against WordPress 6.4 and the current release.
+
+`deletion-wordpress.php` checks current/older/final issue deletion and a PDF-only
+deletion veto against real WordPress posts and warm caches, including dFlip metadata.
 
 ## Coverage
 
